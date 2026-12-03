@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.pertemuan10.repositori.RepositoryDataSiswa
 import com.example.pertemuan10.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
+import retrofit2.Response
 
 class EditViewModel(
     savedStateHandle: SavedStateHandle,
@@ -29,8 +30,15 @@ class EditViewModel(
 
     fun updateUiState(detailSiswa: DetailSiswa) {
         uiStateSiswa = UIStateSiswa(
-            detailSiswa = detailSiswa,
-            isEntryValid = validasiInput(uiState = detailSiswa)
+            detailSiswa = detailSiswa, isEntryValid = validasiInput(uiState = detailSiswa)
         )
     }
+
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
+        return with(uiState) {
+            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
 }
+
+
