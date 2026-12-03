@@ -1,5 +1,6 @@
 package com.example.pertemuan10.viewmodel
 
+import android.annotation.SuppressLint
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -11,6 +12,7 @@ import com.example.pertemuan10.repositori.RepositoryDataSiswa
 import com.example.pertemuan10.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
+import retrofit2.Response
 import java.io.IOException
 
 sealed interface StatusUIDetail {
@@ -40,10 +42,21 @@ class DetailViewModel(
                 StatusUIDetail.Success(satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
             } catch (e: IOException) {
                 StatusUIDetail.Error
-            }
-            catch (e: HttpException){
+            } catch (e: HttpException) {
                 StatusUIDetail.Error
             }
+        }
+    }
+
+
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun hapusSatuSiswa() {
+        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+
+        if (resp.isSuccessful) {
+            println("Sukses Hapus Data : ${resp.message()}")
+        } else {
+            println("Gagal Hapus Data : ${resp.errorBody()}")
         }
     }
 }
